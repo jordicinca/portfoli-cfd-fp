@@ -59,6 +59,24 @@
   nav a{color:var(--text); text-decoration:none; border-bottom:2px solid transparent; padding-bottom:3px;}
   nav a:hover{border-color:var(--terracota);}
 
+
+  /* orientació */
+  section{scroll-margin-top:64px;}
+  .skip{position:absolute; left:12px; top:-60px; z-index:50; background:var(--grafit); color:var(--crema); padding:10px 14px; font-family:var(--mono); font-size:13px; border-radius:var(--radius); text-decoration:none;}
+  .skip:focus{top:12px;}
+  :focus-visible{outline:2px solid var(--terracota); outline-offset:3px; border-radius:2px;}
+  .progress{position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent; pointer-events:none;}
+  .progress span{display:block; height:100%; width:100%; background:var(--terracota); transform-origin:0 50%; transform:scaleX(0);}
+  nav{position:sticky;}
+  nav ul a i{font-style:normal; font-family:var(--mono); font-size:11px; color:var(--text-suau); margin-right:6px;}
+  nav ul a.is-active{border-color:var(--terracota); color:var(--grafit);}
+  nav ul a.is-active i{color:var(--terracota-fosc);}
+  .toc{list-style:none; margin:52px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid var(--grafit);}
+  .toc li + li{border-left:1px solid var(--vora);}
+  .toc a{display:block; height:100%; padding:14px 14px 16px; color:var(--text); text-decoration:none; font-size:13.5px; line-height:1.4; transition:background .2s ease;}
+  .toc a span{display:block; font-family:var(--mono); font-size:var(--fs-xs); color:var(--terracota-fosc); margin-bottom:6px;}
+  .toc a:hover{background:#fff;}
+
   /* hero */
   header.hero{padding:64px 0 56px;}
   .hero-grid{display:grid; grid-template-columns:1.3fr .9fr; gap:40px; align-items:center;}
@@ -194,12 +212,18 @@
     .activity .anum{position:static; width:auto; height:auto; display:inline-block; padding:2px 8px; border-radius:var(--radius); border:0; box-shadow:none;}
     .activity{padding:22px 20px;}
     .figblock figure{max-width:340px;}
-    nav ul{gap:14px; font-size:12.5px;}
+    nav .wrap{flex-direction:column; align-items:flex-start; gap:8px; padding:10px 20px;}
+    nav ul{gap:16px; font-size:13px; overflow-x:auto; max-width:100%; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px;}
+    nav ul li{flex:0 0 auto;}
+    section{scroll-margin-top:96px;}
+    .toc{grid-template-columns:1fr;}
+    .toc li + li{border-left:0; border-top:1px solid var(--vora);}
 
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#presentacio">Saltar al contingut</a>
 
 <div class="metabar">
   <div class="wrap">
@@ -209,15 +233,16 @@
   </div>
 </div>
 
-<nav>
+<nav aria-label="Seccions">
+  <div class="progress" aria-hidden="true"><span></span></div>
   <div class="wrap">
     <a href="#" class="brand" aria-label="Tornar a l'inici">Jordi Cinca <span>// portfoli</span></a>
     <ul>
-      <li><a href="#presentacio">Presentació</a></li>
-      <li><a href="#recurs">Recurs</a></li>
-      <li><a href="#activitats">Activitats</a></li>
-      <li><a href="#aportacions">Aportacions</a></li>
-      <li><a href="#ia">IA</a></li>
+      <li><a href="#presentacio"><i>01</i>Presentació</a></li>
+      <li><a href="#recurs"><i>02</i>Recurs</a></li>
+      <li><a href="#activitats"><i>03</i>Activitats</a></li>
+      <li><a href="#aportacions"><i>04</i>Aportacions</a></li>
+      <li><a href="#ia"><i>05</i>IA</a></li>
     </ul>
   </div>
 </nav>
@@ -233,6 +258,15 @@
       <img src="img/presentacio.jpg" alt="Jordi davant d'una pissarra blanca explicant un esquema durant una presentació a la UOC" width="900" fetchpriority="high">
       <div class="photo-caption">// context_previ: formador i analista, abans que docent reglat</div>
     </div>
+  </div>
+  <div class="wrap">
+    <ol class="toc" aria-label="Índex del portfoli">
+      <li><a href="#presentacio"><span>01</span>Qui sóc i d'on vinc.</a></li>
+      <li><a href="#recurs"><span>02</span>IA, pensament crític i aula: tres fonts per no simplificar-ho.</a></li>
+      <li><a href="#activitats"><span>03</span>Cinc activitats, cinc aprenentatges concrets.</a></li>
+      <li><a href="#aportacions"><span>04</span>Reflexió final: visita a l'Institut Escola del Treball.</a></li>
+      <li><a href="#ia"><span>05</span>Com la faig servir, i per què.</a></li>
+    </ol>
   </div>
 </header>
 
@@ -410,5 +444,26 @@
 </section>
 
 
+<script>
+(function(){
+  var bar=document.querySelector('.progress span');
+  var links=[].slice.call(document.querySelectorAll('nav ul a'));
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+e.target.id);});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>
