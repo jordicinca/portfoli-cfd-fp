@@ -114,8 +114,15 @@
   }
   .secnum::after{content:""; flex:1; height:1px; background:var(--vora);}
   h2{font-size:var(--fs-lg); line-height:1.2; margin:0 0 26px; font-weight:700; letter-spacing:-.015em; max-width:26ch;}
-  .lead-col{display:grid; grid-template-columns:1fr; gap:18px; max-width:72ch;}
-  .lead-col p{margin:0; text-align:justify;}
+  .lead-col{display:grid; grid-template-columns:1fr; gap:22px; max-width:62ch;}
+  .lead-col p{margin:0;}
+
+  /* ritme de lectura: presentació */
+  .pres{display:grid; grid-template-columns:minmax(0,62ch) minmax(0,1fr); gap:48px; align-items:start;}
+  .entradeta{font-size:20px; line-height:1.55; color:var(--grafit);}
+  .subq{font-size:var(--fs-md); margin:14px 0 -6px; font-weight:700; color:var(--terracota-fosc);}
+  .marge{position:sticky; top:110px; margin-top:150px;}
+  .marge blockquote{margin:0; padding:4px 0 4px 18px; border-left:3px solid var(--terracota); font-size:19px; line-height:1.45; font-weight:600; color:var(--grafit); text-wrap:balance;}
 
   /* cards grid */
   .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px;}
@@ -128,7 +135,7 @@
     position:absolute; top:18px; right:20px;
   }
   .card h3{font-size:16px; margin:0 0 10px; padding-right:28px; font-weight:700;}
-  .card p{font-size:14.5px; color:var(--text-suau); margin:0; text-align:justify;}
+  .card p{font-size:14.5px; color:var(--text-suau); margin:0;}
 
   /* activitats: recorregut */
   .timeline{position:relative; padding-left:56px;}
@@ -148,7 +155,7 @@
   .activity .desc{font-size:var(--fs-sm); color:var(--text-suau); margin:0 0 16px; max-width:70ch;}
   .activity .concl{
     font-size:15.5px; margin:0; padding:14px 0 0 16px; border-top:1px dashed var(--vora);
-    position:relative; text-align:justify;
+    position:relative;
   }
   .activity .concl::before{content:""; position:absolute; left:0; top:20px; bottom:4px; width:3px; background:var(--oliva); border-radius:2px;}
   .activity .concl b{color:var(--oliva); font-weight:700;}
@@ -189,7 +196,7 @@
   .figblock figure{margin:0;}
   .figblock img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--radius); display:block;}
   .figblock figcaption, .photo-caption{font-family:var(--mono); font-size:var(--fs-xs); color:var(--text-suau); padding:10px 2px 0;}
-  .figtext p{margin:0 0 16px; text-align:justify;}
+  .figtext p{margin:0 0 16px;}
   .figtext p:last-child{margin-bottom:0;}
   .ia-photo{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center 25%; border-radius:var(--radius); display:block;}
 
@@ -205,7 +212,7 @@
   .tiers{display:flex; flex-direction:column; gap:14px;}
   .tiers .kicker{margin-bottom:2px;}
   .tier{background:#fff; border:1px solid var(--vora); border-radius:var(--radius); padding:18px 22px; position:relative;}
-  .tier p{margin:0; text-align:justify;}
+  .tier p{margin:0;}
   .tier b{display:block; font-family:var(--mono); font-weight:500; font-size:var(--fs-xs); letter-spacing:.06em; text-transform:uppercase; color:var(--terracota-fosc); margin-bottom:6px;}
   .tier--1{border-left:3px solid var(--vora);}
   .tier--2{border-left:3px solid var(--oliva); margin-left:18px;}
@@ -217,6 +224,9 @@
   @media (max-width:760px){
     .hero-grid{grid-template-columns:1fr;}
     .grid, .refs{grid-template-columns:1fr;}
+    .pres{grid-template-columns:1fr; gap:0;}
+    .marge{display:none;}
+    .entradeta{font-size:18.5px;}
     .figblock{grid-template-columns:1fr; padding:22px;}
     .tier--2,.tier--3{margin-left:0;}
     .timeline{padding-left:0;}
@@ -311,11 +321,15 @@
   <div class="wrap">
     <div class="secnum">01 / PRESENTACIÓ PERSONAL I PROFESSIONAL</div>
     <h2>Qui sóc i d'on vinc.</h2>
-    <div class="lead-col">
-      <p>Sóc Jordi, Grau en Multimèdia per la UPC/CITM. Entre el 2001 i el 2019 vaig fer disseny gràfic, web, màrqueting digital i gestió de projectes, i del 2019 a l'abril del 2026 vaig ser analista de dades a l'àrea de Comunicació de la UOC, analitzant l'impacte comunicatiu de la universitat en mitjans tradicionals i digitals. A casa, a més, sóc pare de dos fills.</p>
+    <div class="pres">
+      <div class="lead-col">
+      <p class="entradeta">Sóc Jordi, Grau en Multimèdia per la UPC/CITM. Entre el 2001 i el 2019 vaig fer disseny gràfic, web, màrqueting digital i gestió de projectes, i del 2019 a l'abril del 2026 vaig ser analista de dades a l'àrea de Comunicació de la UOC, analitzant l'impacte comunicatiu de la universitat en mitjans tradicionals i digitals. A casa, a més, sóc pare de dos fills.</p>
       <p>La docència no em ve de nou, però sempre ha estat informal o puntual: monitor de colònies, formador a l'Ajuntament de Barcelona, formador en eines digitals a Nicaragua, professor en un màster de Google Analytics i anàlisi de dades. Sé connectar i explicar. El que no sé encara és fer-ho com a ofici. Puc ser molt bon cuiner a casa, per la família i els amics, però això no vol dir que ho sigui en un restaurant, i no diguem en un amb estrelles Michelin. Em fascina aquesta part d'ofici, de metodologia i de processos del dia a dia, i em pregunto fins a quin punt la podré dominar. La dominaré tard o d'hora, però ara mateix no sé si més aviat d'hora o més aviat tard.</p>
       <p>El màster m'obre la porta a la docència reglada vista des del lloc del docent: el marc legal, l'avaluació, la generació de materials. Antecedents, a més, em fa una cosa curiosa: com que és una assignatura "meta", puc veure des d'alumne què funciona i què no quan algú vol fer aprendre. La gamificació i Lino, per exemple, em van semblar eines una mica desfasades, igual que el Moodle o moltes presentacions en PowerPoint. No ho dic com a crítica al professorat, que no dubto de la seva professionalitat, sinó perquè posa de manifest la velocitat de canvi. Lino és una eina i la gamificació és una metodologia: la primera ha envellit, la segona potser es pot mantenir com a enfocament. Però em sembla que, en lloc d'aprofitar eines que es queden antigues ràpid, ens tocarà crear les eines noves amb IA.</p>
-      <p>Quin docent vull ser? Tranquil, de bon humor i bon acompanyant, que sàpiga transmetre coneixement i ajudar els alumnes a avançar a la vida, tant en coneixements com en creixement personal. Una persona desperta, que no es quedi parada a mig termini i acabi sent un dinosaure. Atent als canvis i reptes d'ara, tecnològics i socials, i crític, que faci pensar els alumnes més enllà de dir-los què han de fer. La IA i la docència és, crec, un dels grans reptes de la meva generació de professors.</p>
+      <h3 class="subq">Quin docent vull ser?</h3>
+      <p>Tranquil, de bon humor i bon acompanyant, que sàpiga transmetre coneixement i ajudar els alumnes a avançar a la vida, tant en coneixements com en creixement personal. Una persona desperta, que no es quedi parada a mig termini i acabi sent un dinosaure. Atent als canvis i reptes d'ara, tecnològics i socials, i crític, que faci pensar els alumnes més enllà de dir-los què han de fer. La IA i la docència és, crec, un dels grans reptes de la meva generació de professors.</p>
+      </div>
+      <aside class="marge" aria-hidden="true"><blockquote>«Sé connectar i explicar. El que no sé encara és fer-ho com a ofici.»</blockquote></aside>
     </div>
   </div>
 </section>
