@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="ca" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfoli CFD-FP · Jordi</title>
+<title>Portfoli CFD-FP · Jordi Cinca</title>
+<meta name="description" content="Portfoli d'Antecedents i Orientació Disciplinar a la FP (Màster de Formació del Professorat, UPC FIB, 2026-27): presentació, recurs docent sobre IA i pensament crític, activitats i reflexions.">
+<meta name="author" content="Jordi Cinca">
+<meta name="theme-color" content="#2a2824">
+<meta property="og:type" content="website">
+<meta property="og:title" content="De l'analítica de dades a l'aula · Portfoli CFD-FP">
+<meta property="og:description" content="Portfoli de Jordi Cinca: un registre de criteri, no una vitrina.">
+<meta property="og:url" content="https://jordicinca.github.io/portfoli-cfd-fp/">
+<meta property="og:image" content="https://jordicinca.github.io/portfoli-cfd-fp/img/presentacio.jpg">
+<meta property="og:locale" content="ca_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232a2824'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='%23b5542c'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Tipografia autoallotjada (IBM Plex, llicència OFL): cap petició a tercers */
   @font-face{font-family:"Plex Sans"; src:url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap;}
@@ -219,6 +231,28 @@
     .toc{grid-template-columns:1fr;}
     .toc li + li{border-left:0; border-top:1px solid var(--vora);}
 
+  }
+
+  /* aparició en fer scroll (només amb JS i sense preferència de moviment reduït) */
+  .js .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);}
+  .js .reveal.is-in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .js .reveal{opacity:1; transform:none; transition:none;}
+    *{transition:none !important;}
+  }
+
+  /* impressió / PDF */
+  @media print{
+    @page{margin:18mm 16mm;}
+    body{background:#fff; font-size:11pt;}
+    .metabar, nav, .skip, .toc, .video{display:none !important;}
+    section{padding:18px 0; break-inside:auto;}
+    .card, .activity, .refs li, .tier, .figblock, .quote{break-inside:avoid; box-shadow:none !important;}
+    .grid, .refs{grid-template-columns:1fr 1fr;}
+    .quote{background:#fff; color:var(--text); border:1px solid var(--grafit);}
+    a[href^="http"]::after{content:" (" attr(href) ")"; font-size:9pt; color:var(--text-suau); word-break:break-all;}
+    .subblock .intro::after{content:" Vídeo: youtube.com/watch?v=IzIC8go5oKQ"; font-family:var(--mono); font-size:9pt;}
   }
 </style>
 </head>
@@ -445,6 +479,7 @@
 
 
 <script>
+document.documentElement.className=document.documentElement.className.replace("no-js","js");
 (function(){
   var bar=document.querySelector('.progress span');
   var links=[].slice.call(document.querySelectorAll('nav ul a'));
@@ -462,6 +497,12 @@
       });
     },{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+    var rv=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.card, .activity, .refs li, .tier, .figblock, .quote, .video, .lead-col').forEach(function(el){
+      el.classList.add('reveal'); rv.observe(el);
+    });
   }
 })();
 </script>
