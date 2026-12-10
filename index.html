@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfoli CFD-FP · Jordi</title>
 <style>
+  /* Tipografia autoallotjada (IBM Plex, llicència OFL): cap petició a tercers */
+  @font-face{font-family:"Plex Sans"; src:url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap;}
+  @font-face{font-family:"Plex Sans"; src:url("fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap;}
+  @font-face{font-family:"Plex Sans"; src:url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap;}
+  @font-face{font-family:"Plex Sans"; src:url("fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight:700 800; font-style:normal; font-display:swap;}
+  @font-face{font-family:"Plex Mono"; src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap;}
+  @font-face{font-family:"Plex Mono"; src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap;}
+
   :root{
     --terracota:#b5542c;
     --terracota-fosc:#8c3f21;
@@ -15,15 +23,20 @@
     --vora:#d9cfb8;
     --text:#3a362e;
     --text-suau:#6b6558;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    /* escala tipogràfica (ràtio ~1.25) */
+    --fs-xs:12px; --fs-sm:14.5px; --fs-base:17px; --fs-md:19px; --fs-lg:clamp(24px,3vw,30px); --fs-xl:clamp(34px,5.6vw,56px);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0; background:var(--crema); color:var(--text);
-    font-family:var(--sans); line-height:1.6; font-size:17px;
+    font-family:var(--sans); line-height:1.65; font-size:var(--fs-base);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
+  h1,h2,h3,h4{text-wrap:balance;}
+  p{text-wrap:pretty; hyphens:auto; -webkit-hyphens:auto;}
   .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
 
   /* metadata bar */
@@ -52,7 +65,7 @@
     font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--terracota-fosc); margin-bottom:14px; display:block;
   }
-  h1.title{font-size:40px; line-height:1.15; margin:0 0 18px; font-weight:800; letter-spacing:-.01em;}
+  h1.title{font-size:var(--fs-xl); line-height:1.04; margin:0 0 22px; font-weight:700; letter-spacing:-.025em;}
   h1.title em{font-style:normal; color:var(--terracota);}
   .lede{font-size:17px; color:var(--text-suau); max-width:50ch;}
   .photo-card{
@@ -70,7 +83,7 @@
     letter-spacing:.06em; display:flex; align-items:center; gap:10px; margin-bottom:10px;
   }
   .secnum::after{content:""; flex:1; height:1px; background:var(--vora);}
-  h2{font-size:27px; margin:0 0 22px; font-weight:800;}
+  h2{font-size:var(--fs-lg); line-height:1.2; margin:0 0 26px; font-weight:700; letter-spacing:-.015em; max-width:26ch;}
   .lead-col{display:grid; grid-template-columns:1fr; gap:18px; max-width:72ch;}
   .lead-col p{margin:0; text-align:justify;}
 
@@ -138,7 +151,7 @@
     .grid{grid-template-columns:1fr;}
     .placeholder{grid-template-columns:1fr;}
     nav ul{gap:14px; font-size:12.5px;}
-    h1.title{font-size:30px;}
+
   }
 </style>
 </head>
