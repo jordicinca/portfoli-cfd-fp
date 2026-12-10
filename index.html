@@ -120,7 +120,8 @@
     border:1px dashed var(--terracota); background:#fbf3ec; border-radius:2px;
     padding:28px; display:grid; grid-template-columns:.9fr 1.3fr; gap:24px; align-items:center;
   }
-  .placeholder img{width:100%; border-radius:2px; display:block; filter:saturate(.95);}
+  .placeholder img{width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 30%; border-radius:2px; display:block; filter:saturate(.95);}
+  .ia-photo{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:2px; display:block; margin-bottom:10px;}
   .placeholder .ph-text p{font-size:14.5px; color:var(--text-suau); margin:0 0 10px;}
   .pending-tag{
     font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
@@ -286,10 +287,16 @@
   <div class="wrap">
     <div class="secnum">05 / POSTURA DAVANT LA IA</div>
     <h2>Com la faig servir, i per què.</h2>
-    <div class="lead-col">
+    <div class="hero-grid" style="align-items:start; margin-bottom:8px;">
+      <div class="lead-col">
       <p><b>A nivell personal:</b> uso la IA com una eina estratègica, no com un assistent passiu que pensa per mi. M'interessa mantenir sobirania digital: decidir jo què delego i què no, i no acceptar respostes sense verificar-les. Això és coherent amb el que defenso al recurs docent d'aquesta mateixa pàgina: delegar sense criteri erosiona el pensament crític, i el repte no és fer-ho més ràpid sinó fer-ho millor.</p>
       <p><b>A nivell de màster:</b> faig servir Claude com a accelerador, no com a substitut de l'esforç. Segueixo el principi que el propi màster marca: cap feina s'entrega sense que jo hagi fet primer una versió o un posicionament propi. La IA m'ajuda a estructurar, resumir lectures llargues o polir redacció ja escrita per mi; mai no genera el posicionament pedagògic ni les reflexions del Pràcticum, que són meves.</p>
       <p><b>A nivell d'aquesta assignatura (CFD-FP):</b> en aquest portfoli concret, la IA ha intervingut en tres punts: estructurar l'esborrany de la presentació a partir de les meves respostes, verificar les fonts del recurs docent contra els documents originals, i construir el disseny i el codi d'aquesta pàgina seguint la meva direcció. El contingut, les conclusions de les activitats i les valoracions són meves.</p>
+      </div>
+      <div class="photo-card">
+        <img class="ia-photo" src="img/sintetitzador.jpg" alt="Jordi amb un sintetitzador">
+        <div class="photo-caption">// eina_vs_criteri: igual que amb un sintetitzador, l'eina no decideix la música</div>
+      </div>
     </div>
   </div>
 </section>
