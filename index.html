@@ -15,6 +15,7 @@
 
   :root{
     --terracota:#b5542c;
+    --radius:3px;
     --terracota-fosc:#8c3f21;
     --oliva:#6f7a4e;
     --grafit:#2a2824;
@@ -52,7 +53,7 @@
     backdrop-filter:blur(6px); border-bottom:1px solid var(--vora);
   }
   nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
-  nav .brand{font-weight:700; font-size:15px;}
+  nav .brand{font-weight:700; font-size:15px; color:inherit; text-decoration:none; border:0;}
   nav .brand span{font-family:var(--mono); color:var(--terracota); font-weight:400;}
   nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:14px;}
   nav a{color:var(--text); text-decoration:none; border-bottom:2px solid transparent; padding-bottom:3px;}
@@ -69,17 +70,16 @@
   h1.title em{font-style:normal; color:var(--terracota);}
   .lede{font-size:17px; color:var(--text-suau); max-width:50ch;}
   .photo-card{
-    border:1px solid var(--vora); background:#fff; padding:8px; border-radius:2px;
+    border:1px solid var(--vora); background:#fff; padding:8px; border-radius:var(--radius);
     box-shadow:0 10px 24px -14px rgba(42,40,36,.4);
   }
   .photo-card img{width:100%; display:block; border-radius:1px;}
-  .photo-caption{font-family:var(--mono); font-size:11.5px; color:var(--text-suau); padding:8px 4px 2px;}
 
   /* sections */
   section{padding:54px 0;}
   section + section{border-top:1px solid var(--vora);}
   .secnum{
-    font-family:var(--mono); font-size:13px; color:var(--terracota);
+    font-family:var(--mono); font-size:13px; color:var(--terracota-fosc);
     letter-spacing:.06em; display:flex; align-items:center; gap:10px; margin-bottom:10px;
   }
   .secnum::after{content:""; flex:1; height:1px; background:var(--vora);}
@@ -91,10 +91,10 @@
   .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px;}
   .card{
     border:1px solid var(--vora); background:#fff; padding:22px 22px 20px;
-    border-radius:2px; position:relative;
+    border-radius:var(--radius); position:relative;
   }
   .card .idx{
-    font-family:var(--mono); font-size:12px; color:var(--terracota);
+    font-family:var(--mono); font-size:12px; color:var(--terracota-fosc);
     position:absolute; top:18px; right:20px;
   }
   .card h3{font-size:16px; margin:0 0 10px; padding-right:28px; font-weight:700;}
@@ -102,11 +102,11 @@
 
   /* activity blocks */
   .activity{
-    border:1px solid var(--vora); background:#fff; border-radius:2px;
+    border:1px solid var(--vora); background:#fff; border-radius:var(--radius);
     padding:26px 26px 24px; margin-bottom:16px;
   }
   .activity .ahead{display:flex; align-items:baseline; gap:12px; margin-bottom:12px;}
-  .activity .anum{font-family:var(--mono); font-size:13px; color:var(--terracota); background:var(--crema-fosc); padding:2px 8px; border-radius:2px;}
+  .activity .anum{font-family:var(--mono); font-size:13px; color:var(--terracota-fosc); background:var(--crema-fosc); padding:2px 8px; border-radius:var(--radius);}
   .activity h3{font-size:18px; margin:0; font-weight:700;}
   .activity .desc{font-size:14.5px; color:var(--text-suau); margin:0 0 14px;}
   .activity .concl{
@@ -116,7 +116,7 @@
 
   /* quote */
   .quote{
-    background:var(--grafit); color:var(--crema); padding:30px 32px; border-radius:2px;
+    background:var(--grafit); color:var(--crema); padding:30px 32px; border-radius:var(--radius);
     font-size:18px; line-height:1.5; margin:34px 0;
   }
   .quote .qmeta{font-family:var(--mono); font-size:12px; color:#a7a18f; margin-top:10px;}
@@ -130,18 +130,28 @@
   .lead-col a{color:var(--terracota-fosc); text-decoration:underline; text-underline-offset:2px;}
   .lead-col a:hover{color:var(--terracota);}
 
-  /* placeholder section */
-  .placeholder{
-    border:1px dashed var(--terracota); background:#fbf3ec; border-radius:2px;
-    padding:28px; display:grid; grid-template-columns:.9fr 1.3fr; gap:24px; align-items:center;
+  /* bloc figura + text (aportacions) */
+  .figblock{
+    display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:36px; align-items:start;
+    background:#fff; border:1px solid var(--vora); border-radius:var(--radius); padding:32px;
+    border-left:4px solid var(--terracota);
   }
-  .placeholder img{width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 30%; border-radius:2px; display:block; filter:saturate(.95);}
-  .ia-photo{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center 25%; border-radius:2px; display:block; margin-bottom:10px;}
-  .placeholder .ph-text p{font-size:14.5px; color:var(--text-suau); margin:0 0 10px; text-align:justify;}
-  .pending-tag{
-    font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--terracota-fosc); background:#f1dcc9; padding:3px 8px; border-radius:2px;
-  }
+  .figblock figure{margin:0;}
+  .figblock img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--radius); display:block;}
+  .figblock figcaption, .photo-caption{font-family:var(--mono); font-size:var(--fs-xs); color:var(--text-suau); padding:10px 2px 0;}
+  .figtext p{margin:0 0 16px; text-align:justify;}
+  .figtext p:last-child{margin-bottom:0;}
+  .ia-photo{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center 25%; border-radius:var(--radius); display:block;}
+
+  /* text introductori de secció i sub-blocs */
+  .intro{max-width:68ch; color:var(--text-suau); font-size:var(--fs-base); margin:-8px 0 26px;}
+  .subblock{margin-top:56px; padding-top:40px; border-top:1px dashed var(--vora);}
+  .subhead{margin-bottom:20px;}
+  .subhead h3{font-size:var(--fs-md); margin:4px 0 0; font-weight:700;}
+  .kicker{font-family:var(--mono); font-size:var(--fs-xs); letter-spacing:.08em; text-transform:uppercase; color:var(--terracota-fosc);}
+  .video{position:relative; aspect-ratio:16/9; border:1px solid var(--vora); border-radius:var(--radius); overflow:hidden; background:var(--grafit); margin-bottom:20px;}
+  .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .ia-grid{align-items:start;}
 
   footer{padding:34px 0 50px; font-family:var(--mono); font-size:12px; color:var(--text-suau);}
   footer a{color:var(--terracota-fosc);}
@@ -149,7 +159,8 @@
   @media (max-width:760px){
     .hero-grid{grid-template-columns:1fr;}
     .grid{grid-template-columns:1fr;}
-    .placeholder{grid-template-columns:1fr;}
+    .figblock{grid-template-columns:1fr; padding:22px;}
+    .figblock figure{max-width:340px;}
     nav ul{gap:14px; font-size:12.5px;}
 
   }
@@ -167,7 +178,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="brand" style="text-decoration:none; color:inherit;" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Jordi Cinca <span>// portfoli</span></a>
+    <a href="#" class="brand" aria-label="Tornar a l'inici">Jordi Cinca <span>// portfoli</span></a>
     <ul>
       <li><a href="#presentacio">Presentació</a></li>
       <li><a href="#recurs">Recurs</a></li>
@@ -186,7 +197,7 @@
       <p class="lede">Portfoli d'Antecedents i Orientació Disciplinar a la FP: un registre de criteri, no una vitrina. El que sé, el que qüestiono i el que estic aprenent a documentar com a futur docent.</p>
     </div>
     <div class="photo-card">
-      <img src="img/presentacio.jpg" alt="Jordi presentant a l'UOC">
+      <img src="img/presentacio.jpg" alt="Jordi davant d'una pissarra blanca explicant un esquema durant una presentació a la UOC" width="900" fetchpriority="high">
       <div class="photo-caption">// context_previ: formador i analista, abans que docent reglat</div>
     </div>
   </div>
@@ -209,7 +220,7 @@
   <div class="wrap">
     <div class="secnum">02 / ARTICLE O RECURS DOCENT</div>
     <h2>IA, pensament crític i aula: tres fonts per no simplificar-ho.</h2>
-    <p style="max-width:72ch; color:var(--text-suau); font-size:15px;">Dos estudis i un document polític que, llegits junts, em serveixen de punt de partida crític sobre la IA a l'aula i per al meu TFM.</p>
+    <p class="intro">Dos estudis i un document polític que, llegits junts, em serveixen de punt de partida crític sobre la IA a l'aula i per al meu TFM.</p>
     <ul class="refs">
       <li><b>Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task.</b> Kosmyna, N. et al. (2025), MIT Media Lab, <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">arXiv:2506.08872</a> (preprint).</li>
       <li><b>AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking.</b> Gerlich, M. (2025), <i>Societies</i>, 15(1), 6. <a href="https://doi.org/10.3390/soc15010006" target="_blank" rel="noopener">doi.org/10.3390/soc15010006</a></li>
@@ -239,31 +250,31 @@
       </div>
     </div>
 
-    <div style="margin-top:36px;">
-      <h3 style="font-size:17px; margin:0 0 14px; font-weight:700;">Vídeo complementari: BBC News — AI Decoded</h3>
-      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border:1px solid var(--vora); border-radius:2px; margin-bottom:16px;">
-        <iframe src="https://www.youtube.com/embed/IzIC8go5oKQ" title="BBC News - AI Decoded" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <div class="subblock">
+      <div class="subhead"><span class="kicker">Recurs complementari · vídeo</span><h3>BBC News — AI Decoded</h3></div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/IzIC8go5oKQ" title="BBC News — AI Decoded: la IA a l'educació" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <p class="lead-col" style="font-size:14.5px; margin-bottom:18px;">Episodi de BBC News (AI Decoded) sobre l'impacte de la IA a l'educació, arran de la revisió del currículum escolar a Anglaterra que hi situa l'alfabetització en IA al centre.</p>
+      <p class="intro">Episodi de BBC News (AI Decoded) sobre l'impacte de la IA a l'educació, arran de la revisió del currículum escolar a Anglaterra que hi situa l'alfabetització en IA al centre.</p>
       <div class="grid">
         <div class="card">
-          <div class="cardnum">01</div>
-          <h4>Què diuen</h4>
+          <span class="idx">01</span>
+          <h3>Què diuen</h3>
           <p>El debat confronta dues postures: si les escoles preparen els joves per al futur o si els fan dependre de les màquines per pensar. També es qüestiona si una feina l'ha fet l'alumne o la IA, i si els detectors d'IA serveixen de res.</p>
         </div>
         <div class="card">
-          <div class="cardnum">02</div>
-          <h4>Què en trec</h4>
+          <span class="idx">02</span>
+          <h3>Què en trec</h3>
           <p>Un experiment universitari mostra pitjor rendiment en examen quan l'estudi s'ha fet amb IA en lloc de llibres de text: l'eina pot donar «il·lusió de competència» sense aprenentatge real darrere.</p>
         </div>
         <div class="card">
-          <div class="cardnum">03</div>
-          <h4>Què canvia per a mi com a docent</h4>
+          <span class="idx">03</span>
+          <h3>Què canvia per a mi com a docent</h3>
           <p>Cal repensar l'avaluació (debats, orals, explicacions sense pantalla) i diferenciar clarament aprendre sobre IA d'aprendre amb IA, mantenint el vincle humà com a eix.</p>
         </div>
         <div class="card">
-          <div class="cardnum">04</div>
-          <h4>Un cas que he vist</h4>
+          <span class="idx">04</span>
+          <h3>Un cas que he vist</h3>
           <p>A una avaluació al Ginebró, un alumne artesà es va negar a fer servir IA i va treure pitjor nota que la resta. Es va obrir un debat entre el professorat: calia baixar la nota de qui havia fet servir IA, o pujar la de qui no l'havia fet servir? El dilema de l'episodi deixa de ser teòric.</p>
         </div>
       </div>
@@ -318,10 +329,13 @@
     <div class="secnum">04 / APORTACIONS PERSONALS</div>
     <h2>Reflexió final: visita a l'Institut Escola del Treball.</h2>
 
-    <div class="placeholder" style="grid-template-columns:.7fr 1.3fr;">
-      <img src="img/escola-treball.jpg" alt="Interior de l'Institut Escola del Treball" style="aspect-ratio:3/4;">
-      <div class="ph-text">
-        <p style="margin:0;">Vam sortir de l'EdT inspirats. Els projectes que ens van ensenyar són bonics, estan ben fets i tenen un acabat professional que costa imaginar en un centre educatiu. Però també ens en vam endur una pregunta que no vam poder resoldre durant la visita: com es traslladen aquestes idees al dia a dia d'un docent qualsevol, amb presses, burocràcia i alumnes que no sempre estan motivats? L'EdT té una mida, una història i una xarxa de finançament que la majoria de centres no tenen. El repte, per a nosaltres com a futurs docents, és destriar quina part del model depèn d'aquests recursos i quina part depèn només de decisions organitzatives i pedagògiques que qualsevol centre podria prendre.</p>
+    <div class="figblock">
+      <figure>
+        <img src="img/escola-treball.jpg" alt="Sala amb arcs i bigues de fusta a l'interior de l'Institut Escola del Treball, amb una escultura al centre" loading="lazy">
+        <figcaption>// visita: Institut Escola del Treball, Barcelona</figcaption>
+      </figure>
+      <div class="figtext">
+        <p>Vam sortir de l'EdT inspirats. Els projectes que ens van ensenyar són bonics, estan ben fets i tenen un acabat professional que costa imaginar en un centre educatiu. Però també ens en vam endur una pregunta que no vam poder resoldre durant la visita: com es traslladen aquestes idees al dia a dia d'un docent qualsevol, amb presses, burocràcia i alumnes que no sempre estan motivats? L'EdT té una mida, una història i una xarxa de finançament que la majoria de centres no tenen. El repte, per a nosaltres com a futurs docents, és destriar quina part del model depèn d'aquests recursos i quina part depèn només de decisions organitzatives i pedagògiques que qualsevol centre podria prendre.</p>
         <p>Una conversa informal al final de la visita ens va deixar la idea més potent del dia. Un dels professors del centre ens va confessar que, si tornés a començar, no faria batxillerat: faria FP. Ho deia algú que coneix bé l'estigma que encara arrossega la formació professional, la idea que és el camí per a qui no val per estudiar. Segons ell, aquest estigma avui és menor que mai. Després de veure l'EdT per dins, ens costa no donar-li la raó.</p>
       </div>
     </div>
@@ -333,14 +347,14 @@
   <div class="wrap">
     <div class="secnum">05 / POSTURA DAVANT LA IA</div>
     <h2>Com la faig servir, i per què.</h2>
-    <div class="hero-grid" style="align-items:start; margin-bottom:8px;">
+    <div class="hero-grid ia-grid">
       <div class="lead-col">
       <p><b>A nivell personal:</b> uso la IA com una eina estratègica, no com un assistent passiu que pensa per mi. M'interessa mantenir sobirania digital: decidir jo què delego i què no, i no acceptar respostes sense verificar-les. Això és coherent amb el que defenso al recurs docent d'aquesta mateixa pàgina: delegar sense criteri erosiona el pensament crític, i el repte no és fer-ho més ràpid sinó fer-ho millor.</p>
       <p><b>A nivell de màster:</b> faig servir Claude com a accelerador, no com a substitut de l'esforç. Segueixo el principi que el propi màster marca: cap feina s'entrega sense que jo hagi fet primer una versió o un posicionament propi. La IA m'ajuda a estructurar, resumir lectures llargues o polir redacció ja escrita per mi; mai no genera el posicionament pedagògic ni les reflexions del Pràcticum, que són meves.</p>
       <p><b>A nivell d'aquesta assignatura (CFD-FP):</b> en aquest portfoli concret, la IA ha intervingut en tres punts: estructurar l'esborrany de la presentació a partir de les meves respostes, verificar les fonts del recurs docent contra els documents originals, i construir el disseny i el codi d'aquesta pàgina seguint la meva direcció. El contingut, les conclusions de les activitats i les valoracions són meves.</p>
       </div>
       <div class="photo-card">
-        <img class="ia-photo" src="img/sintetitzador.jpg" alt="Jordi amb un sintetitzador">
+        <img class="ia-photo" src="img/sintetitzador.jpg" alt="Jordi amb auriculars tocant un sintetitzador" loading="lazy">
         <div class="photo-caption">// eina_vs_criteri: igual que amb un sintetitzador, l'eina no decideix la música</div>
       </div>
     </div>
