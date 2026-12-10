@@ -122,11 +122,22 @@
   .quote .qmeta{font-family:var(--mono); font-size:12px; color:#a7a18f; margin-top:10px;}
 
   /* reference list */
-  .refs{list-style:none; margin:0 0 24px; padding:0; font-size:14px;}
-  .refs li{padding:10px 0; border-bottom:1px solid var(--vora); color:var(--text-suau);}
-  .refs li b{color:var(--text); font-weight:600;}
+  .refs{list-style:none; margin:0 0 8px; padding:0; counter-reset:ref; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+  .refs li{
+    counter-increment:ref; position:relative; background:#fff; border:1px solid var(--vora); border-top:3px solid var(--grafit);
+    border-radius:var(--radius); padding:18px 18px 16px; display:flex; flex-direction:column; gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .refs li::before{content:"[" counter(ref) "]"; position:absolute; top:16px; right:16px; font-family:var(--mono); font-size:var(--fs-xs); color:var(--text-suau);}
+  .refs li:hover{transform:translateY(-2px); box-shadow:0 14px 28px -18px rgba(42,40,36,.45);}
+  .rtype{align-self:flex-start; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--oliva); background:#eef0e4; padding:3px 8px; border-radius:var(--radius);}
+  .rtype--pre{color:var(--terracota-fosc); background:#f6e6da;}
+  .rtype--inst{color:var(--grafit); background:var(--crema-fosc);}
+  .rtitle{margin:0; font-size:15.5px; font-weight:600; line-height:1.35; color:var(--text); hyphens:manual;}
+  .rmeta{margin:auto 0 0; font-size:13.5px; color:var(--text-suau); line-height:1.5; overflow-wrap:anywhere;}
   .refs a{color:var(--terracota-fosc); text-decoration:underline; text-underline-offset:2px;}
   .refs a:hover{color:var(--terracota);}
+  .refs .rtitle a{color:inherit; text-decoration-color:var(--terracota);}
   .lead-col a{color:var(--terracota-fosc); text-decoration:underline; text-underline-offset:2px;}
   .lead-col a:hover{color:var(--terracota);}
 
@@ -158,7 +169,7 @@
 
   @media (max-width:760px){
     .hero-grid{grid-template-columns:1fr;}
-    .grid{grid-template-columns:1fr;}
+    .grid, .refs{grid-template-columns:1fr;}
     .figblock{grid-template-columns:1fr; padding:22px;}
     .figblock figure{max-width:340px;}
     nav ul{gap:14px; font-size:12.5px;}
@@ -221,11 +232,23 @@
     <div class="secnum">02 / ARTICLE O RECURS DOCENT</div>
     <h2>IA, pensament crític i aula: tres fonts per no simplificar-ho.</h2>
     <p class="intro">Dos estudis i un document polític que, llegits junts, em serveixen de punt de partida crític sobre la IA a l'aula i per al meu TFM.</p>
-    <ul class="refs">
-      <li><b>Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task.</b> Kosmyna, N. et al. (2025), MIT Media Lab, <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">arXiv:2506.08872</a> (preprint).</li>
-      <li><b>AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking.</b> Gerlich, M. (2025), <i>Societies</i>, 15(1), 6. <a href="https://doi.org/10.3390/soc15010006" target="_blank" rel="noopener">doi.org/10.3390/soc15010006</a></li>
-      <li><b><a href="https://data.consilium.europa.eu/doc/document/ST-9003-2026-INIT/es/pdf" target="_blank" rel="noopener">Conclusions sobre el professorat en l'era de la intel·ligència artificial</a>.</b> Consell de la Unió Europea (2026), doc. 9003/26, adoptades l'11 de maig de 2026.</li>
-    </ul>
+    <ol class="refs">
+      <li>
+        <span class="rtype rtype--pre">Preprint</span>
+        <p class="rtitle">Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task.</p>
+        <p class="rmeta">Kosmyna, N. et al. (2025), MIT Media Lab, <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">arXiv:2506.08872</a> (preprint).</p>
+      </li>
+      <li>
+        <span class="rtype">Article de revista</span>
+        <p class="rtitle">AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking.</p>
+        <p class="rmeta">Gerlich, M. (2025), <i>Societies</i>, 15(1), 6. <a href="https://doi.org/10.3390/soc15010006" target="_blank" rel="noopener">doi.org/10.3390/soc15010006</a></p>
+      </li>
+      <li>
+        <span class="rtype rtype--inst">Document institucional</span>
+        <p class="rtitle"><a href="https://data.consilium.europa.eu/doc/document/ST-9003-2026-INIT/es/pdf" target="_blank" rel="noopener">Conclusions sobre el professorat en l'era de la intel·ligència artificial</a>.</p>
+        <p class="rmeta">Consell de la Unió Europea (2026), doc. 9003/26, adoptades l'11 de maig de 2026.</p>
+      </li>
+    </ol>
 
     <div class="grid">
       <div class="card">
