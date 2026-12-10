@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfoli CFD-FP · Jordi</title>
+<style>
+  :root{
+    --terracota:#b5542c;
+    --terracota-fosc:#8c3f21;
+    --oliva:#6f7a4e;
+    --grafit:#2a2824;
+    --crema:#f4efe4;
+    --crema-fosc:#eae2d0;
+    --vora:#d9cfb8;
+    --text:#3a362e;
+    --text-suau:#6b6558;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--crema); color:var(--text);
+    font-family:var(--sans); line-height:1.6; font-size:17px;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* metadata bar */
+  .metabar{
+    background:var(--grafit); color:#cfc9b8; font-family:var(--mono);
+    font-size:12px; letter-spacing:.04em; padding:9px 0;
+  }
+  .metabar .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;}
+
+  /* nav */
+  nav{
+    position:sticky; top:0; z-index:20; background:rgba(244,239,228,.92);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--vora);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
+  nav .brand{font-weight:700; font-size:15px;}
+  nav .brand span{font-family:var(--mono); color:var(--terracota); font-weight:400;}
+  nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:14px;}
+  nav a{color:var(--text); text-decoration:none; border-bottom:2px solid transparent; padding-bottom:3px;}
+  nav a:hover{border-color:var(--terracota);}
+
+  /* hero */
+  header.hero{padding:64px 0 56px;}
+  .hero-grid{display:grid; grid-template-columns:1.3fr .9fr; gap:40px; align-items:center;}
+  .tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--terracota-fosc); margin-bottom:14px; display:block;
+  }
+  h1.title{font-size:40px; line-height:1.15; margin:0 0 18px; font-weight:800; letter-spacing:-.01em;}
+  h1.title em{font-style:normal; color:var(--terracota);}
+  .lede{font-size:17px; color:var(--text-suau); max-width:50ch;}
+  .photo-card{
+    border:1px solid var(--vora); background:#fff; padding:8px; border-radius:2px;
+    box-shadow:0 10px 24px -14px rgba(42,40,36,.4);
+  }
+  .photo-card img{width:100%; display:block; border-radius:1px;}
+  .photo-caption{font-family:var(--mono); font-size:11.5px; color:var(--text-suau); padding:8px 4px 2px;}
+
+  /* sections */
+  section{padding:54px 0;}
+  section + section{border-top:1px solid var(--vora);}
+  .secnum{
+    font-family:var(--mono); font-size:13px; color:var(--terracota);
+    letter-spacing:.06em; display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .secnum::after{content:""; flex:1; height:1px; background:var(--vora);}
+  h2{font-size:27px; margin:0 0 22px; font-weight:800;}
+  .lead-col{display:grid; grid-template-columns:1fr; gap:18px; max-width:72ch;}
+  .lead-col p{margin:0;}
+
+  /* cards grid */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px;}
+  .card{
+    border:1px solid var(--vora); background:#fff; padding:22px 22px 20px;
+    border-radius:2px; position:relative;
+  }
+  .card .idx{
+    font-family:var(--mono); font-size:12px; color:var(--terracota);
+    position:absolute; top:18px; right:20px;
+  }
+  .card h3{font-size:16px; margin:0 0 10px; padding-right:28px; font-weight:700;}
+  .card p{font-size:14.5px; color:var(--text-suau); margin:0;}
+
+  /* activity blocks */
+  .activity{
+    border:1px solid var(--vora); background:#fff; border-radius:2px;
+    padding:26px 26px 24px; margin-bottom:16px;
+  }
+  .activity .ahead{display:flex; align-items:baseline; gap:12px; margin-bottom:12px;}
+  .activity .anum{font-family:var(--mono); font-size:13px; color:var(--terracota); background:var(--crema-fosc); padding:2px 8px; border-radius:2px;}
+  .activity h3{font-size:18px; margin:0; font-weight:700;}
+  .activity .desc{font-size:14.5px; color:var(--text-suau); margin:0 0 14px;}
+  .activity .concl{
+    font-size:14.5px; border-top:1px dashed var(--vora); padding-top:14px; margin:0;
+  }
+  .activity .concl b{color:var(--oliva); font-weight:700;}
+
+  /* quote */
+  .quote{
+    background:var(--grafit); color:var(--crema); padding:30px 32px; border-radius:2px;
+    font-size:18px; line-height:1.5; margin:34px 0;
+  }
+  .quote .qmeta{font-family:var(--mono); font-size:12px; color:#a7a18f; margin-top:10px;}
+
+  /* reference list */
+  .refs{list-style:none; margin:0 0 24px; padding:0; font-size:14px;}
+  .refs li{padding:10px 0; border-bottom:1px solid var(--vora); color:var(--text-suau);}
+  .refs li b{color:var(--text); font-weight:600;}
+
+  /* placeholder section */
+  .placeholder{
+    border:1px dashed var(--terracota); background:#fbf3ec; border-radius:2px;
+    padding:28px; display:grid; grid-template-columns:.9fr 1.3fr; gap:24px; align-items:center;
+  }
+  .placeholder img{width:100%; border-radius:2px; display:block; filter:saturate(.95);}
+  .placeholder .ph-text p{font-size:14.5px; color:var(--text-suau); margin:0 0 10px;}
+  .pending-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--terracota-fosc); background:#f1dcc9; padding:3px 8px; border-radius:2px;
+  }
+
+  footer{padding:34px 0 50px; font-family:var(--mono); font-size:12px; color:var(--text-suau);}
+  footer a{color:var(--terracota-fosc);}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .grid{grid-template-columns:1fr;}
+    .placeholder{grid-template-columns:1fr;}
+    nav ul{gap:14px; font-size:12.5px;}
+    h1.title{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="metabar">
+  <div class="wrap">
+    <span>CFD-FP · 410205 · UPC FIB</span>
+    <span>GRUP FP1 · GRUPO4</span>
+    <span>v1.0 · 10/12/2026</span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Jordi Cinca <span>// portfoli</span></div>
+    <ul>
+      <li><a href="#presentacio">Presentació</a></li>
+      <li><a href="#recurs">Recurs</a></li>
+      <li><a href="#activitats">Activitats</a></li>
+      <li><a href="#aportacions">Aportacions</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Màster de Formació del Professorat · Especialitat FP</span>
+      <h1 class="title">De l'analítica de dades <em>a l'aula</em>.</h1>
+      <p class="lede">Portfoli d'Antecedents i Orientació Disciplinar a la FP: un registre de criteri, no una vitrina. El que sé, el que qüestiono i el que estic aprenent a documentar com a futur docent.</p>
+    </div>
+    <div class="photo-card">
+      <img src="img/presentacio.jpg" alt="Jordi presentant a l'UOC">
+      <div class="photo-caption">// context_previ: formador i analista, abans que docent reglat</div>
+    </div>
+  </div>
+</header>
+
+<section id="presentacio">
+  <div class="wrap">
+    <div class="secnum">01 / PRESENTACIÓ PERSONAL I PROFESSIONAL</div>
+    <h2>Qui sóc i d'on vinc.</h2>
+    <div class="lead-col">
+      <p>Sóc Jordi, Grau en Multimèdia per la UPC/CITM. Entre el 2001 i el 2019 vaig fer disseny gràfic, web, màrqueting digital i gestió de projectes, i del 2019 a l'abril del 2026 vaig ser analista de dades a l'àrea de Comunicació de la UOC, analitzant l'impacte comunicatiu de la universitat en mitjans tradicionals i digitals. A casa, a més, sóc pare de dos fills.</p>
+      <p>La docència no em ve de nou, però sempre ha estat informal o puntual: monitor de colònies, formador a l'Ajuntament de Barcelona, formador en eines digitals a Nicaragua, professor en un màster de Google Analytics i anàlisi de dades. Sé connectar i explicar. El que no sé encara és fer-ho com a ofici. Puc ser molt bon cuiner a casa, per la família i els amics, però això no vol dir que ho sigui en un restaurant, i no diguem en un amb estrelles Michelin. Em fascina aquesta part d'ofici, de metodologia i de processos del dia a dia, i em pregunto fins a quin punt la podré dominar. La dominaré tard o d'hora, però ara mateix no sé si més aviat d'hora o més aviat tard.</p>
+      <p>El màster m'obre la porta a la docència reglada vista des del lloc del docent: el marc legal, l'avaluació, la generació de materials. Antecedents, a més, em fa una cosa curiosa: com que és una assignatura "meta", puc veure des d'alumne què funciona i què no quan algú vol fer aprendre. La gamificació i Lino, per exemple, em van semblar eines una mica desfasades, igual que el Moodle o moltes presentacions en PowerPoint. No ho dic com a crítica al professorat, que no dubto de la seva professionalitat, sinó perquè posa de manifest la velocitat de canvi. Lino és una eina i la gamificació és una metodologia: la primera ha envellit, la segona potser es pot mantenir com a enfocament. Però em sembla que, en lloc d'aprofitar eines que es queden antigues ràpid, ens tocarà crear les eines noves amb IA.</p>
+      <p>Quin docent vull ser? Tranquil, de bon humor i bon acompanyant, que sàpiga transmetre coneixement i ajudar els alumnes a avançar a la vida, tant en coneixements com en creixement personal. Una persona desperta, que no es quedi parada a mig termini i acabi sent un dinosaure. Atent als canvis i reptes d'ara, tecnològics i socials, i crític, que faci pensar els alumnes més enllà de dir-los què han de fer. La IA i la docència és, crec, un dels grans reptes de la meva generació de professors.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recurs">
+  <div class="wrap">
+    <div class="secnum">02 / ARTICLE O RECURS DOCENT</div>
+    <h2>IA, pensament crític i aula: tres fonts per no simplificar-ho.</h2>
+    <p style="max-width:72ch; color:var(--text-suau); font-size:15px;">Dos estudis i un document polític que, llegits junts, em serveixen de punt de partida crític sobre la IA a l'aula i per al meu TFM.</p>
+    <ul class="refs">
+      <li><b>Kosmyna, N. et al. (2025).</b> Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task. MIT Media Lab, arXiv:2506.08872 (preprint).</li>
+      <li><b>Gerlich, M. (2025).</b> AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking. <i>Societies</i>, 15(1), 6. doi.org/10.3390/soc15010006</li>
+      <li><b>Consell de la Unió Europea (2026).</b> Conclusions sobre el professorat en l'era de la intel·ligència artificial (doc. 9003/26), adoptades l'11 de maig de 2026.</li>
+    </ul>
+
+    <div class="grid">
+      <div class="card">
+        <span class="idx">01</span>
+        <h3>Què diuen</h3>
+        <p>Kosmyna va comparar tres grups escrivint assaigs — amb un LLM, amb un cercador i sense eines — amb EEG. Qui va usar el LLM va mostrar la connectivitat més baixa, menys sentit d'autoria i més dificultat per citar el seu propi text. Gerlich, amb 666 participants, troba una correlació negativa forta entre l'ús freqüent d'IA i el pensament crític, mediada pel descàrrec cognitiu. El Consell de la UE reafirma que el professorat és clau per integrar la IA de manera humana i pedagògica.</p>
+      </div>
+      <div class="card">
+        <span class="idx">02</span>
+        <h3>Què en trec</h3>
+        <p>Els dos estudis coincideixen: menys esforç cognitiu va lligat a menys record i menys pensament crític. No demostren que baixi la qualitat de l'output, i convé no passar-s'hi. Tampoc em quedo amb la conclusió fàcil: Kosmyna és un preprint amb mostra petita, Gerlich és correlació, no causa. Cal seguiment i més matisos (edat, ordre d'ús, durada).</p>
+      </div>
+      <div class="card">
+        <span class="idx">03</span>
+        <h3>Què canvia per a mi com a docent</h3>
+        <p>Les propostes d'aprenentatge que donen per fet que l'alumne genera la resposta amb el seu criteri perden sentit si tot el camí es pot esquivar sense fricció. El que cal analitzar és quins camins generen la millor intel·ligència humana gràcies a la IA, no quins són els més ràpids per fer el mateix de sempre amb menys esforç.</p>
+      </div>
+      <div class="card">
+        <span class="idx">04</span>
+        <h3>Un cas que he vist</h3>
+        <p>A una classe de pràctiques, els alumnes van posar la pregunta del professor a ChatGPT i van copiar la resposta. Preguntats oralment, cada un va recitar el que havia copiat; sense pantalla, no sabrien què dir. El document estava ple de respostes i l'aprenentatge no hi era. (Observació d'una sola classe, no una dada general.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activitats">
+  <div class="wrap">
+    <div class="secnum">03 / ACTIVITATS DE L'ASSIGNATURA</div>
+    <h2>Cinc activitats, cinc aprenentatges concrets.</h2>
+
+    <div class="activity">
+      <div class="ahead"><span class="anum">01</span><h3>Cas de mala praxi</h3></div>
+      <p class="desc">Anàlisi d'un cas fictici d'un equip docent de FP que fracassa per manca de coordinació, lideratge i comunicació.</p>
+      <p class="concl"><b>Conclusions.</b> El cas m'ha quedat clar que un equip amb objectius compartits i bona voluntat no n'hi ha prou: sense algú que coordini, faci seguiment i marqui timings, la feina es duplica, es perd temps i la motivació cau. El que més em va fer pensar va ser la part de la negativa a compartir materials: la solució no és obligar a compartir, és acordar des de l'inici com es reconeix l'autoria.</p>
+    </div>
+
+    <div class="activity">
+      <div class="ahead"><span class="anum">02</span><h3>Política de funcionament del grup</h3></div>
+      <p class="desc">Document d'acords interns del Grup 4: representant fix amb rotació puntual, canals de comunicació, gestió de documents al Drive i un protocol de responsabilitats sense penalitzacions.</p>
+      <p class="concl"><b>Conclusions.</b> Redactar aquesta política abans de començar a treballar ens va estalviar friccions més endavant: en comptes de descobrir els problemes de comunicació quan ja havien passat (com al cas de mala praxi), els vam pactar abans.</p>
+    </div>
+
+    <div class="activity">
+      <div class="ahead"><span class="anum">03</span><h3>Aprenentatge Col·laboratiu</h3></div>
+      <p class="desc">Sessió sobre metodologies actives i aprenentatge cooperatiu formal i informal amb els 5 ingredients de Johnson & Johnson. Tècnica Jigsaw sobre 5 lectures.</p>
+      <p class="concl"><b>Conclusions.</b> El que em va quedar més present és el concepte d'«exigibilitat individual»: en un treball en grup no n'hi ha prou que la feina es reparteixi, cadascú ha de poder respondre de tot el conjunt, no només de la seva part. També la idea que les interrupcions ben fetes (AC informal de 5-15 min) reactiven l'atenció en lloc de trencar-la.</p>
+    </div>
+
+    <div class="activity">
+      <div class="ahead"><span class="anum">04</span><h3>CoRubrics i avaluació entre iguals</h3></div>
+      <p class="desc">Configuració d'una rúbrica d'avaluació entre iguals amb CoRubrics, aplicada a perfils ficticis per comprovar-ne el funcionament.</p>
+      <p class="concl"><b>Conclusions.</b> CoRubrics em va semblar una eina pràctica per fer visible allò que normalment queda implícit en un treball de grup: qui assisteix, qui participa, qui assumeix càrrega real. Veure les tres notes (companys, autoavaluació, professorat) costat a costat també fa evident que l'autopercepció i la percepció dels altres no sempre coincideixen.</p>
+    </div>
+
+    <div class="activity">
+      <div class="ahead"><span class="anum">05</span><h3>Disseny d'una AEA amb TIC: podcast amb Audacity</h3></div>
+      <p class="desc">Disseny d'una activitat d'ensenyament-aprenentatge per al CFGM Vídeo, DJ i So: producció d'un podcast amb Audacity, amb anàlisi curricular i seqüenciació de 10h.</p>
+      <p class="concl"><b>Conclusions.</b> Dissenyar aquesta AEA em va fer veure que triar una eina TIC no és només «és gratuïta i fàcil»: cal justificar-la contra els RA i CA concrets del mòdul. Audacity funciona perquè fa visible allò que el currículum demana (nivells, forma d'ona, clipping), no perquè sigui moderna.</p>
+    </div>
+
+    <div class="quote">
+      «En lloc d'aprofitar eines que es queden antigues ràpid, ens tocarà crear les eines noves amb IA.»
+      <div class="qmeta">// apunt propi, apartat de presentació</div>
+    </div>
+  </div>
+</section>
+
+<section id="aportacions">
+  <div class="wrap">
+    <div class="secnum">04 / APORTACIONS PERSONALS</div>
+    <h2>En construcció.</h2>
+    <div class="placeholder">
+      <img src="img/tomaquets.jpg" alt="Tomàquets i ous de les gallines de casa">
+      <div class="ph-text">
+        <span class="pending-tag">pendent</span>
+        <p style="margin-top:12px;">Aquest apartat encara no té contingut redactat. Hi aniran reflexions pròpies que connectin l'assignatura amb criteris que ja aplico fora de l'aula — per exemple, com gestiono projectes propis amb poc marge d'error i recursos limitats (com el galliner de casa).</p>
+        <p>De moment hi deixo només aquesta imatge com a marcador de lloc, sense inventar-hi text.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    portfoli_cfd-fp · v1.0 · generat com a alternativa de disseny al Google Sites oficial · contingut idèntic, maquetació pròpia<br>
+    pendent: declaració d'ús d'IA (secció global, a definir) · publicació final al Padlet de FP1
+  </div>
+</footer>
+
+</body>
+</html>
